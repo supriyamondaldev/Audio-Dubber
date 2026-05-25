@@ -1,0 +1,11 @@
+fastapi>=0.100.0
+uvicorn>=0.20.0
+python-multipart>=0.0.6
+deep-translator>=1.11.4
+edge-tts>=6.1.9
+pydub>=0.25.1
+sounddevice>=0.4.6
+PyAudio>=0.2.11
+SpeechRecognition>=3.10.0
+numpy>=1.20.0
+nest-asyncio>=1.5.6

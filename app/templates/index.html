@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Real-Time Language Translation Interpreter (Lite Edition)</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css?v=1.2.0">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-microphone-lines logo-pulse"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>NOBRAINS<span>INTERPRETER</span></h1>
+                    <p>Lite Edition • Key-Free Real-Time Voice Dubber</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-pill offline" id="connection-status">
+                    <span class="pulse-dot"></span> <span class="status-label">Disconnected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="app-workspace">
+            <!-- Sidebar Panel: Control Center -->
+            <aside class="control-panel glass-panel">
+                <div class="panel-section">
+                    <h3><i class="fa-solid fa-sliders"></i> Translation Settings</h3>
+                    
+                    <div class="form-group">
+                        <label for="select-target-lang">Preferred Target Language</label>
+                        <div class="select-wrapper">
+                            <select id="select-target-lang">
+                                <!-- Loaded dynamically -->
+                                <option value="es" selected>Spanish (Español)</option>
+                                <option value="fr">French (Français)</option>
+                                <option value="de">German (Deutsch)</option>
+                                <option value="hi">Hindi (हिन्दी)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="select-source-lang">Source Language</label>
+                        <div class="select-wrapper">
+                            <select id="select-source-lang">
+                                <option value="auto" selected>Auto Detect Language</option>
+                                <!-- Loaded dynamically -->
+                            </select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fa-solid fa-shield-halved"></i> Keyless Security</h3>
+                    <div class="engine-toggle-card" style="cursor: default;">
+                        <div class="engine-info">
+                            <span class="engine-badge badge-free" style="background: rgba(16, 185, 129, 0.15); color: #a7f3d0;">Keyless</span>
+                            <h4 style="margin-top: 6px;">100% Secure & Free</h4>
+                            <p style="margin-top: 4px;">Runs purely on public speech APIs with zero risk of key leakage or billing exposure.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section attribution">
+                    <p>Designed with Antigravity AI Engine.</p>
+                    <p class="version">Lite v1.2.0 • Ultra-Low Latency</p>
+                </div>
+            </aside>
+
+            <!-- Main Panel: Workspace Views -->
+            <main class="workspace-main">
+                <!-- Header Title block -->
+                <div class="view-tabs glass-panel" style="padding: 16px 20px; display: flex; align-items: center; gap: 10px; font-weight: 700;">
+                    <i class="fa-solid fa-broadcast-tower" style="color: var(--primary);"></i>
+                    <span>Real-Time Voice Translation Interpreter</span>
+                </div>
+
+                <!-- Live Microphone Dubbing View -->
+                <section class="tab-content active" id="content-live">
+                    <div class="live-grid">
+                        <!-- Central Micro Controls -->
+                        <div class="live-main-card glass-panel">
+                            <div class="waveform-container" id="visualizer-container">
+                                <canvas id="waveform-canvas"></canvas>
+                                <div class="mic-timer" id="recording-time">00:00</div>
+                            </div>
+                            
+                            <div class="mic-actions">
+                                <button class="record-btn" id="btn-toggle-mic">
+                                    <div class="record-btn-inner">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </div>
+                                </button>
+                                <p class="mic-hint" id="mic-status-hint">Click to start live speech translation</p>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Console Log -->
+                        <div class="live-console glass-panel">
+                            <div class="console-header">
+                                <span><i class="fa-solid fa-terminal"></i> Interpreter Console</span>
+                                <button class="btn-clear-console" id="btn-clear-logs"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <div class="console-body" id="console-logs">
+                                <div class="console-line system">
+                                    <span class="timestamp">[System]</span> Welcome to NoBrains Free Live Interpreter.
+                                </div>
+                                <div class="console-line system">
+                                    <span class="timestamp">[System]</span> Select your target language on the sidebar and speak.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side-by-side Transcripts Panel -->
+                    <div class="transcripts-panel glass-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-quote-left"></i> Translation Stream History</h3>
+                        </div>
+                        <div class="transcripts-container" id="live-transcripts-container">
+                            <div class="transcript-placeholder" id="history-placeholder">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <p>Spoken utterances and translated speech playback will appear here in real-time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Audio tag for dynamic playback of live websocket streams -->
+    <audio id="audio-playback" style="display:none"></audio>
+
+    <!-- Custom Script -->
+    <script src="/static/js/app.js?v=1.2.0"></script>
+</body>
+</html>
